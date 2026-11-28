@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>编辑台 · 企业内容运营 CMS</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="workflow.css">
+<script src="app.js" defer></script>
+<script src="workflow.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="#home"><span class="logo">编</span><span><strong>编辑台</strong><small>企业内容管理</small></span></a>
+  <nav id="nav" aria-label="主要导航"></nav>
+  <div class="identity" id="identity-area" hidden><span class="avatar">演</span><label for="identity"><span id="identity-label">当前账号</span><select id="identity"></select></label></div>
+</aside>
+<main>
+  <header class="top"><span>内容运营 <b>/</b> <strong id="crumb">运营概览</strong></span><span class="top-right"><button id="logout" class="tiny" type="button" hidden>退出</button><a href="library.html" target="_blank" rel="noopener">读者站点 ↗</a><span class="local"><i></i>本地演示</span></span></header>
+  <div id="view" class="view" aria-live="polite"></div>
+</main>
+<dialog id="dialog"><form id="dialog-form"><header><h2 id="dialog-title"></h2><button type="button" class="close" aria-label="关闭">×</button></header><div id="fields"></div><p id="form-error" role="alert"></p><footer><button type="button" class="close button secondary">关闭</button><button class="button" type="submit" id="save">保存</button></footer></form></dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>
+
+
+

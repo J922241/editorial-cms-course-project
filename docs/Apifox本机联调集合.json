@@ -1,0 +1,251 @@
+{
+  "info": {
+    "name": "编辑台 CMS 本机联调",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 匿名运营接口 401",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:18086/api/articles",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", function () { pm.response.to.have.status(401); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 公开阅览室 200",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:18086/api/library",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 登录编辑账号 200",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:18086/api/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"editor\", \"password\": \"EditorDesk-2026\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 会话读取稿件 200",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:18086/api/articles?size=2",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 编辑无栏目管理权限 403",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:18086/api/categories",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"应拒绝的栏目\", \"sortOrder\": 10}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", function () { pm.response.to.have.status(403); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 栏目与别名 200",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:18087/api/categories",
+        "header": [
+          {
+            "key": "X-Demo-Operator",
+            "value": "1"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 内容审核 200",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:18087/api/reviews",
+        "header": [
+          {
+            "key": "X-Demo-Operator",
+            "value": "3"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 发布台账 200",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:18087/api/publications",
+        "header": [
+          {
+            "key": "X-Demo-Operator",
+            "value": "1"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 专题列表 200",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:18087/api/topics",
+        "header": [
+          {
+            "key": "X-Demo-Operator",
+            "value": "2"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 审计筛选 200",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:18087/api/audit-search?module=release",
+        "header": [
+          {
+            "key": "X-Demo-Operator",
+            "value": "1"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

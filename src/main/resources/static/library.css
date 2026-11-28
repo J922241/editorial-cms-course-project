@@ -1,0 +1,47 @@
+:root{font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#f9f8fc;color:#242640;font-size:15px;--deep:#272348;--violet:#5140a7;--muted:#5e667c;--line:#e8e4f1}
+*{box-sizing:border-box}
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.48;cursor:default}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #7964d3;outline-offset:3px}
+.library-header{background:#fff;border-bottom:1px solid var(--line);padding:16px max(22px,calc((100vw - 1140px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}
+.library-brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.library-brand span{background:#5545af;color:#fff;width:35px;height:35px;border-radius:11px;display:grid;place-items:center}
+.library-header nav{display:flex;gap:24px;font-size:13px;color:#51487a;align-items:center}
+.library-header nav a:hover{text-decoration:underline}
+main{max-width:1140px;margin:auto;padding:26px 18px 50px;min-height:calc(100vh - 130px)}
+.library-hero{background:linear-gradient(125deg,#28244d,#5842a7);color:#fff;border-radius:18px;padding:31px;position:relative;overflow:hidden;margin:0 0 22px}
+.library-hero:after{content:"";position:absolute;top:-120px;right:-40px;width:330px;height:330px;border-radius:50%;background:#d7bdff14;box-shadow:0 0 0 40px #e9dfff10,0 0 0 80px #e9dfff12;pointer-events:none}
+.library-hero h1,.article-title h1{font-size:35px;line-height:1.3;margin:0;position:relative;z-index:1;overflow-wrap:anywhere}
+.library-hero p{margin:8px 0 0;color:#e7ddff;position:relative;z-index:1}
+.reader-grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+.reader-grid>div{min-width:0}
+.reader-panel,.reader-article{border:1px solid var(--line);border-radius:13px;background:white;overflow:hidden}
+.reader-panel h2{font-size:18px;margin:0;padding:16px 18px;border-bottom:1px solid #efedf6}
+.reader-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid #efedf6}
+.reader-tools input,.reader-tools select{background:white;border:1px solid #dfdced;padding:8px 10px;color:#292744;border-radius:7px;min-width:0}
+.reader-tools input{flex:1;max-width:400px}
+.reader-button{background:#eee9fb;color:#4c3a9c;border:0;border-radius:7px;padding:8px 11px;font-weight:650;white-space:nowrap}
+.reader-button:hover{background:#e4d8fc}
+.reader-list,.topic-list{list-style:none;margin:0;padding:0 18px}
+.reader-list li,.topic-list li{border-bottom:1px solid #eeebf4;padding:14px 0}
+.reader-list li:last-child,.topic-list li:last-child{border-bottom:0}
+.reader-list h3,.topic-list h3{margin:4px 0 5px;font-size:18px}
+.reader-list h3 a:hover,.topic-list h3 a:hover{color:var(--violet);text-decoration:underline}
+.reader-list p,.topic-list p{color:var(--muted);margin:0;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.reader-kicker{color:#6856a5;font-size:11px;font-weight:650;letter-spacing:.04em}
+.reader-date{color:var(--muted);font-size:12px;margin-left:8px}
+.reader-pager{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid #efedf6;color:var(--muted);font-size:12px}
+.reader-empty{padding:23px;text-align:center;color:var(--muted)}
+.reader-article{max-width:860px;margin:auto}
+.article-title{padding:28px 33px;background:#f4effb;border-bottom:1px solid var(--line)}
+.article-title p{margin-bottom:0;color:var(--muted)}
+.article-body{padding:27px 33px 38px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.reader-crumb{margin:0 0 13px;color:#62539c;font-size:13px}
+.reader-crumb a:hover{text-decoration:underline}
+.reader-error{max-width:700px;background:#fff;border:1px solid #f0d2dd;border-radius:12px;margin:35px auto;padding:25px;color:#903952}
+.library-footer{text-align:center;color:#73738b;padding:14px;border-top:1px solid #e8e4f1;font-size:12px}
+@media(max-width:850px){.reader-grid{grid-template-columns:1fr}.library-hero h1,.article-title h1{font-size:28px}}
+@media(max-width:560px){.library-header{align-items:flex-start;flex-direction:column}.library-header nav{gap:14px}.reader-tools select{max-width:155px}.library-hero{padding:23px}.article-title,.article-body{padding:19px}}
